@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Form Kontak</title>
+</head>
+<body>
+
+  <h2>Hubungi Kami</h2>
+
+  <input type="text" id="nama" placeholder="Nama">
+  <br><br>
+
+  <textarea id="pesan" placeholder="Pesan"></textarea>
+  <br><br>
+
+  <button onclick="kirimTelegram()">
+    Kirim
+  </button>
+
+  <script>
+
+    async function kirimTelegram(){
+
+      const nama = document.getElementById("nama").value;
+      const pesan = document.getElementById("pesan").value;
+
+      const token = "8729516107:AAHZXq0V9F6JUPU3ts8kO3Q67FghIv4ZbzI";
+      const chatId = "392836663";
+
+      const text =
+`Ocit Ocit
+
+Nama: ${nama}
+Pesan: ${pesan}`;
+
+      const url =
+`https://api.telegram.org/bot${token}/sendMessage`;
+
+      await fetch(url,{
+        method:"POST",
+        headers:{
+          "Content-Type":"application/json"
+        },
+        body:JSON.stringify({
+          chat_id:chatId,
+          text:text
+        })
+      });
+
+      alert("Pesan berhasil dikirim");
+
+    }
+
+  </script>
+
+</body>
+</html>
